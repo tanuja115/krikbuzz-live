@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { io } from "socket.io-client";
 import "./App.css";
 
-const socket = io("http://localhost:4000");
+const API_URL = "https://krikbuzz-live-api-19m5.onrender.com";
+const socket = io(API_URL);
 
 function App() {
   const [match, setMatch] = useState({
@@ -29,27 +30,24 @@ function App() {
   const [message, setMessage] = useState("");
   const [chatMessages, setChatMessages] = useState([]);
 
-  // Ball-by-Ball Match History
   const [ballHistory, setBallHistory] = useState([]);
   const [historyLoading, setHistoryLoading] = useState(true);
 
-  // Fan Predictions
   const [username, setUsername] = useState("");
   const [selectedWinner, setSelectedWinner] = useState("");
   const [predictionData, setPredictionData] = useState(null);
   const [predictionMessage, setPredictionMessage] = useState("");
   const [submittingPrediction, setSubmittingPrediction] = useState(false);
 
-  // Dynamic Leaderboard
   const [leaderboard, setLeaderboard] = useState([]);
   const [leaderboardLoading, setLeaderboardLoading] = useState(true);
   const [leaderboardError, setLeaderboardError] = useState("");
 
-  // Load Ball History from SQLite
+  // Load Ball History
   async function loadBallHistory() {
     try {
       const response = await fetch(
-        "http://localhost:4000/api/matches/demo/balls"
+        `${API_URL}/api/matches/demo/balls`
       );
 
       const data = await response.json();
@@ -66,7 +64,6 @@ function App() {
     }
   }
 
-  // Refresh Ball History every 5 seconds
   useEffect(() => {
     loadBallHistory();
 
@@ -139,12 +136,12 @@ function App() {
     };
   }, []);
 
-  // Load Predictions from Backend
+  // Load Predictions
   async function loadPredictions(name = username) {
     try {
       const url = name.trim()
-        ? `http://localhost:4000/api/predictions?username=${encodeURIComponent(name.trim())}`
-        : "http://localhost:4000/api/predictions";
+        ? `${API_URL}/api/predictions?username=${encodeURIComponent(name.trim())}`
+        : `${API_URL}/api/predictions`;
 
       const response = await fetch(url);
       const data = await response.json();
@@ -182,7 +179,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://localhost:4000/api/predictions",
+        `${API_URL}/api/predictions`,
         {
           method: "POST",
           headers: {
@@ -216,7 +213,7 @@ function App() {
   async function loadLeaderboard() {
     try {
       const response = await fetch(
-        "http://localhost:4000/api/leaderboard"
+        `${API_URL}/api/leaderboard`
       );
 
       const data = await response.json();
@@ -235,7 +232,6 @@ function App() {
     }
   }
 
-  // Refresh Leaderboard every 5 seconds
   useEffect(() => {
     loadLeaderboard();
 
@@ -305,7 +301,7 @@ function App() {
     setAnswer("");
 
     try {
-      const response = await fetch("http://localhost:4000/api/ask", {
+      const response = await fetch(`${API_URL}/api/ask`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -652,7 +648,7 @@ function App() {
               </div>
             </section>
 
-            {/* NEW: BALL-BY-BALL MATCH HISTORY */}
+            {/* BALL-BY-BALL MATCH HISTORY */}
             <section className="panel" id="history">
               <div className="panel-heading">
                 <h2>📜 Ball-by-Ball Match History</h2>
@@ -920,15 +916,4 @@ function App() {
 }
 
 export default App;
-
-
-
-
-
-
-
-
-
-
-
 
