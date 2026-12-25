@@ -74,7 +74,7 @@ krikbuzz-live/
 ### 1. Clone the project
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/tanuja115/krikbuzz-live.git
 cd krikbuzz-live
 ```
 
