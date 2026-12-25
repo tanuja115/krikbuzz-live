@@ -6,6 +6,9 @@ import "./App.css";
 const API_URL = "https://krikbuzz-live-api-19m5.onrender.com";
 const socket = io(API_URL);
 
+const INDIA_FLAG = "https://flagcdn.com/w160/in.png";
+const AUSTRALIA_FLAG = "https://flagcdn.com/w160/au.png";
+
 function App() {
   const [match, setMatch] = useState({
     runs: 186,
@@ -378,7 +381,14 @@ function App() {
 
           <div className="teams">
             <div className="team">
-              <div className="team-flag">🇮🇳</div>
+              <div className="team-flag">
+                <img
+                  src={INDIA_FLAG}
+                  alt="India Flag"
+                  className="country-flag"
+                />
+              </div>
+
               <h2>{match.team1}</h2>
               <p>India</p>
 
@@ -402,7 +412,14 @@ function App() {
             </div>
 
             <div className="team">
-              <div className="team-flag">🇦🇺</div>
+              <div className="team-flag">
+                <img
+                  src={AUSTRALIA_FLAG}
+                  alt="Australia Flag"
+                  className="country-flag"
+                />
+              </div>
+
               <h2>{match.team2}</h2>
               <p>Australia</p>
 
@@ -512,7 +529,12 @@ function App() {
                   onClick={() => setSelectedWinner("India")}
                   disabled={isFinished || !!predictionData?.myPrediction}
                 >
-                  🇮🇳 India
+                  <img
+                    src={INDIA_FLAG}
+                    alt="India Flag"
+                    className="country-flag-small"
+                  />
+                  India
                 </button>
 
                 <button
@@ -523,7 +545,12 @@ function App() {
                   onClick={() => setSelectedWinner("Australia")}
                   disabled={isFinished || !!predictionData?.myPrediction}
                 >
-                  🇦🇺 Australia
+                  <img
+                    src={AUSTRALIA_FLAG}
+                    alt="Australia Flag"
+                    className="country-flag-small"
+                  />
+                  Australia
                 </button>
               </div>
 
@@ -587,7 +614,12 @@ function App() {
                 <h3>📊 Fan Predictions</h3>
 
                 <p>
-                  🇮🇳 India:{" "}
+                  <img
+                    src={INDIA_FLAG}
+                    alt="India Flag"
+                    className="country-flag-small"
+                  />
+                  India:{" "}
                   <strong>
                     {predictionData?.predictions?.find(
                       (item) => item.predicted_winner === "India"
@@ -596,7 +628,12 @@ function App() {
                 </p>
 
                 <p>
-                  🇦🇺 Australia:{" "}
+                  <img
+                    src={AUSTRALIA_FLAG}
+                    alt="Australia Flag"
+                    className="country-flag-small"
+                  />
+                  Australia:{" "}
                   <strong>
                     {predictionData?.predictions?.find(
                       (item) => item.predicted_winner === "Australia"
@@ -916,4 +953,5 @@ function App() {
 }
 
 export default App;
+
 
