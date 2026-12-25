@@ -1,0 +1,573 @@
+
+/* GLOBAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f4f9;
+  color: #17233c;
+}
+
+.website {
+  min-height: 100vh;
+}
+
+/* HEADER */
+.topbar {
+  background: #101c35;
+  color: white;
+  min-height: 75px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  font-size: 23px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.brand span {
+  color: #28d17c;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.topbar nav a {
+  text-decoration: none;
+  color: #c5cede;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.topbar nav a:hover {
+  color: #28d17c;
+}
+
+.live-indicator {
+  color: #28d17c;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* MAIN */
+.main-content {
+  max-width: 1250px;
+  width: 100%;
+  margin: auto;
+  padding: 35px 25px;
+}
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.eyebrow {
+  color: #15965b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 9px;
+}
+
+.page-heading h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.subheading {
+  color: #7d899d;
+  font-size: 14px;
+}
+
+.live-badge {
+  background: #dff8eb;
+  color: #078747;
+  padding: 11px 16px;
+  border-radius: 25px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* SCOREBOARD */
+.scoreboard {
+  background: linear-gradient(120deg, #101c35, #263e68);
+  color: white;
+  border-radius: 18px;
+  padding: 27px 35px 0;
+  box-shadow: 0 12px 30px #14233c20;
+  overflow: hidden;
+}
+
+.scoreboard-top {
+  display: flex;
+  justify-content: space-between;
+  color: #b4c2d8;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.green {
+  color: #28d17c;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.teams {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  align-items: center;
+  text-align: center;
+  padding: 35px 0;
+}
+
+.team-flag {
+  font-size: 55px;
+  margin-bottom: 12px;
+}
+
+.team h2 {
+  font-size: 23px;
+}
+
+.team p {
+  color: #aebbd0;
+  margin-top: 7px;
+  font-size: 13px;
+}
+
+.vs-text {
+  color: #aebbd0;
+  font-size: 13px;
+  margin-bottom: 7px;
+  font-weight: bold;
+}
+
+.score-center h1 {
+  font-size: 60px;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.score-center > p:not(.vs-text) {
+  color: #c4cee0;
+  font-size: 13px;
+  margin-top: 9px;
+}
+
+.innings-label {
+  display: inline-block;
+  background: #ffffff18;
+  color: #28d17c;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: bold;
+  margin-top: 14px;
+}
+
+.score-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  border-top: 1px solid #ffffff25;
+  margin: 0 -35px;
+  padding: 19px;
+  background: #ffffff0b;
+}
+
+.score-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.score-stats span {
+  color: #aebbd0;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.score-stats strong {
+  font-size: 20px;
+}
+
+/* CONTENT LAYOUT */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.left-column,
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* CARDS */
+.panel {
+  background: white;
+  padding: 24px;
+  border-radius: 14px;
+  border: 1px solid #e7ecf3;
+  box-shadow: 0 5px 18px #17233c0a;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.panel-heading h2,
+.panel h2 {
+  font-size: 17px;
+}
+
+.panel-heading .green {
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* RECENT BALLS */
+.ball-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+}
+
+.ball {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #edf1f7;
+  color: #26344c;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.ball.boundary {
+  background: #d9f8e8;
+  color: #078747;
+}
+
+.ball.wicket {
+  background: #ffe1e1;
+  color: #d52b37;
+}
+
+/* COMMENTARY */
+.commentary-box {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  background: #f3f7fb;
+  padding: 18px;
+  border-radius: 10px;
+}
+
+.commentary-box > span {
+  font-size: 30px;
+}
+
+.commentary-box small {
+  color: #15965b;
+  font-weight: bold;
+  font-size: 10px;
+}
+
+.commentary-box p {
+  color: #26344c;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* LEADERBOARD */
+.fan-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px 0;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 14px;
+}
+
+.fan-row strong {
+  flex: 1;
+}
+
+.fan-row span:last-child {
+  color: #15965b;
+  font-weight: bold;
+}
+
+.coming-note {
+  color: #929db0;
+  font-size: 11px;
+  margin-top: 14px;
+}
+
+/* CHAT */
+.chat-messages {
+  min-height: 100px;
+  max-height: 230px;
+  overflow-y: auto;
+  background: #f5f7fb;
+  padding: 13px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.chat-message {
+  padding: 10px;
+  border-bottom: 1px solid #e5eaf1;
+}
+
+.chat-message strong {
+  color: #15965b;
+  font-size: 12px;
+}
+
+.chat-message p {
+  font-size: 13px;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+
+.chat-input {
+  display: flex;
+  gap: 9px;
+}
+
+.chat-input input,
+.ai-input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #dfe5ef;
+  border-radius: 8px;
+  outline: none;
+  font-size: 13px;
+}
+
+.chat-input button,
+.ai-button {
+  background: #172d52;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* INSIGHTS */
+.insight-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 17px 0;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 13px;
+}
+
+.insight-item:last-child {
+  border-bottom: none;
+}
+
+.insight-item span {
+  color: #7b879a;
+}
+
+.insight-item strong {
+  color: #172d52;
+}
+
+/* AI */
+.ai-panel > p {
+  color: #78869a;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+
+.ai-button {
+  width: 100%;
+  background: #11975b;
+  margin-top: 10px;
+}
+
+.fan-panel {
+  background: linear-gradient(135deg, #eaf8f1, #f4f8ff);
+}
+
+.fan-panel p {
+  color: #78869a;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 14px 0;
+}
+
+.fan-icons {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+/* FOOTER */
+footer {
+  border-top: 1px solid #e0e6ef;
+  margin-top: 40px;
+  padding: 28px 0;
+  text-align: center;
+  color: #8995a8;
+  font-size: 12px;
+}
+
+footer .brand {
+  margin-bottom: 10px;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 800px) {
+  .topbar {
+    padding: 18px 20px;
+    flex-wrap: wrap;
+  }
+
+  .topbar nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    gap: 20px;
+  }
+
+  .topbar nav a {
+    white-space: nowrap;
+    padding-bottom: 8px;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .main-content {
+    padding: 23px 14px;
+  }
+
+  .page-heading {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .page-heading h1 {
+    font-size: 23px;
+  }
+
+  .live-badge {
+    font-size: 9px;
+    padding: 9px;
+  }
+
+  .scoreboard {
+    padding: 20px 15px 0;
+  }
+
+  .teams {
+    gap: 5px;
+    padding: 27px 0;
+  }
+
+  .team-flag {
+    font-size: 38px;
+  }
+
+  .team h2 {
+    font-size: 15px;
+  }
+
+  .score-center h1 {
+    font-size: 37px;
+  }
+
+  .score-stats {
+    margin: 0 -15px;
+    padding: 17px 8px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .fan-row {
+    font-size: 12px;
+    gap: 8px;
+  }
+}
+
+.leaderboard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.fan-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #f1f5f9;
+}
+
+.fan-details {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+
+.fan-details small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.fan-points {
+  color: #087443;
+  white-space: nowrap;
+}
+
+.leaderboard-list .fan-row:first-child {
+  background: #fff8df;
+}
+
+
