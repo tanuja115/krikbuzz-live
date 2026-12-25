@@ -611,11 +611,13 @@ async function simulateBall() {
 setInterval(simulateBall, 3000);
 
 // Start backend
-const PORT = 4000;
+
+const PORT = process.env.PORT || 4000;
 
 server.listen(PORT, () => {
-  console.log(`Backend running at http://localhost:${PORT}`);
+  console.log(`Backend running on port ${PORT}`);
 });
+
 
 
 
