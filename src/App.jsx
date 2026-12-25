@@ -49,10 +49,7 @@ function App() {
   // Load Ball History
   async function loadBallHistory() {
     try {
-      const response = await fetch(
-        `${API_URL}/api/matches/demo/balls`
-      );
-
+      const response = await fetch(`${API_URL}/api/matches/demo/balls`);
       const data = await response.json();
 
       if (!response.ok) {
@@ -70,10 +67,7 @@ function App() {
   useEffect(() => {
     loadBallHistory();
 
-    const interval = setInterval(() => {
-      loadBallHistory();
-    }, 5000);
-
+    const interval = setInterval(loadBallHistory, 5000);
     return () => clearInterval(interval);
   }, []);
 
@@ -102,15 +96,14 @@ function App() {
       });
     };
 
-    socket.on("scoreUpdate", handleUpdate);
-    socket.on("commentaryUpdate", handleCommentary);
-    socket.on("chatHistory", handleHistory);
-    socket.on("newMessage", handleNewMessage);
-
     const handleChatError = (data) => {
       alert(data.message);
     };
 
+    socket.on("scoreUpdate", handleUpdate);
+    socket.on("commentaryUpdate", handleCommentary);
+    socket.on("chatHistory", handleHistory);
+    socket.on("newMessage", handleNewMessage);
     socket.on("chatError", handleChatError);
 
     return () => {
@@ -133,10 +126,7 @@ function App() {
     };
 
     socket.on("scoreUpdate", handleBallUpdate);
-
-    return () => {
-      socket.off("scoreUpdate", handleBallUpdate);
-    };
+    return () => socket.off("scoreUpdate", handleBallUpdate);
   }, []);
 
   // Load Predictions
@@ -181,19 +171,16 @@ function App() {
     setPredictionMessage("");
 
     try {
-      const response = await fetch(
-        `${API_URL}/api/predictions`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            username: name,
-            predictedWinner: selectedWinner,
-          }),
-        }
-      );
+      const response = await fetch(`${API_URL}/api/predictions`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          username: name,
+          predictedWinner: selectedWinner,
+        }),
+      });
 
       const data = await response.json();
 
@@ -215,10 +202,7 @@ function App() {
   // Load Dynamic Leaderboard
   async function loadLeaderboard() {
     try {
-      const response = await fetch(
-        `${API_URL}/api/leaderboard`
-      );
-
+      const response = await fetch(`${API_URL}/api/leaderboard`);
       const data = await response.json();
 
       if (!response.ok) {
@@ -238,10 +222,7 @@ function App() {
   useEffect(() => {
     loadLeaderboard();
 
-    const interval = setInterval(() => {
-      loadLeaderboard();
-    }, 5000);
-
+    const interval = setInterval(loadLeaderboard, 5000);
     return () => clearInterval(interval);
   }, []);
 
@@ -287,7 +268,7 @@ function App() {
     }
 
     socket.emit("sendMessage", {
-      text: text,
+      text,
       username: chatUsername,
     });
 
@@ -702,10 +683,7 @@ function App() {
 
                   <div className="ball-history-list">
                     {[...ballHistory].reverse().map((ball) => (
-                      <div
-                        className="insight-item"
-                        key={ball.id}
-                      >
+                      <div className="insight-item" key={ball.id}>
                         <span>
                           Innings {ball.innings} · {ball.batting_team}
                         </span>
@@ -953,5 +931,6 @@ function App() {
 }
 
 export default App;
+
 
 
